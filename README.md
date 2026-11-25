@@ -11,6 +11,7 @@ Small browser games for personal use.
 | Game | Path | Notes |
 |---|---|---|
 | Water Sort | `games/water-sort/` | Tutorial, four seeded difficulty tracks (Easy → Expert), random levels, and a daily challenge. Undo, restart, hints, and one extra tube per level. |
+| Sudoku | `games/sudoku/` | Seeded Easy, Medium, and Hard tracks, random puzzles, and a daily challenge. Sure-guess / possibilities toggle, incorrect-guess highlights, undo, hints, and restart. |
 
 ## Running locally
 

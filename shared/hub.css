@@ -81,3 +81,27 @@
 .mini-tube .b { background: #3b82f6; }
 .mini-tube .y { background: #facc15; }
 .mini-tube .g { background: #16a34a; }
+
+.mini-sudoku {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 56px;
+  height: 52px;
+  padding: 2px;
+  gap: 1px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.mini-sudoku i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+}
