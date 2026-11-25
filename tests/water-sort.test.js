@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { makeRng, hashString } from '../games/water-sort/js/rng.js';
 import {
-  Game, pourAmount, applyPour, isSolved, isTubeComplete, topRun, cloneTubes,
+  Game, pourAmount, applyPour, isSolved, isTubeComplete, hasMixedTubes, canAutoSolve, topRun, cloneTubes,
 } from '../games/water-sort/js/model.js';
 import { solve } from '../games/water-sort/js/solver.js';
 import { generateLevel } from '../games/water-sort/js/generator.js';
@@ -44,7 +44,7 @@ test('pour rules: empty target, matching top, capacity, partial pours', () => {
   assert.deepEqual(partial2, [[0, 1, 1], [2, 2, 1, 1]]);
 });
 
-test('solved / complete detection', () => {
+test('solved / complete / auto-solve detection', () => {
   assert.ok(isSolved([[0, 0, 0, 0], [], [1, 1, 1, 1]]));
   assert.ok(!isSolved([[0, 0, 1, 1], [1, 1, 0, 0]]));
   assert.ok(!isSolved([[0, 0], [0, 0]]), 'color split across tubes');
@@ -52,6 +52,15 @@ test('solved / complete detection', () => {
   const t = [[0, 0, 0], [0], [1, 1]];
   assert.ok(!isTubeComplete(t, 0));
   assert.ok(isTubeComplete(t, 2));
+
+  assert.ok(hasMixedTubes([[0, 1], [1, 0], []]));
+  assert.ok(!hasMixedTubes([[0, 0], [0, 0], [1, 1, 1, 1], []]));
+  assert.ok(!hasMixedTubes([[], []]));
+
+  assert.ok(!canAutoSolve([[0, 1], [1, 0], []]), 'mixed tubes remain');
+  assert.ok(canAutoSolve([[0, 0], [0, 0], [1, 1, 1, 1], []]), 'unmixed and unsolved');
+  assert.ok(!canAutoSolve([[0, 0, 0, 0], [1, 1, 1, 1], []]), 'already solved');
+  assert.ok(!canAutoSolve([[], []]), 'empty board is already solved');
 });
 
 test('Game: pour, undo, restart, add tube', () => {

@@ -73,6 +73,10 @@ button {
   user-select: none;
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn:hover:not(:disabled) {
   background: color-mix(in srgb, var(--surface) 88%, var(--accent));
 }

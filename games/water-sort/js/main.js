@@ -1,5 +1,5 @@
 import { createStore } from '../../../shared/storage.js';
-import { Game, cloneTubes, isTubeComplete } from './model.js';
+import { Game, cloneTubes, isTubeComplete, canAutoSolve } from './model.js';
 import { solve } from './solver.js';
 import {
   DIFFICULTIES, TUTORIAL, tutorialLevel, difficultyLevel, randomLevel, dailyLevel, localDateString,
@@ -32,6 +32,7 @@ const undoBtn = $('undo-btn');
 const restartBtn = $('restart-btn');
 const hintBtn = $('hint-btn');
 const addBtn = $('add-btn');
+const autoSolveBtn = $('auto-solve-btn');
 const menu = $('menu');
 const winDlg = $('win');
 
@@ -155,6 +156,7 @@ function updateHud() {
   restartBtn.disabled = game.moves === 0 && !game.canUndo();
   addBtn.disabled = game.extraUsed;
   addBtn.title = game.extraUsed ? 'Extra tube already used this level' : 'Add an empty tube, once per level (T)';
+  autoSolveBtn.hidden = !canAutoSolve(game.tubes);
 }
 
 function setSelected(i) {
@@ -287,6 +289,20 @@ function hint() {
     tubeEls[to].classList.add('hint-to');
     hintTimer = setTimeout(clearHint, 2800);
   });
+}
+
+function autoSolve() {
+  if (!game || winShown || !canAutoSolve(game.tubes)) return;
+  clearHint();
+  setSelected(-1);
+  const { moves } = solve(game.tubes, game.cap, { maxNodes: 120000 });
+  if (!moves || moves.length === 0) {
+    toast(game.extraUsed ? 'No solution from here. Try undo.' : 'No solution from here. Try undo or + Tube.');
+    return;
+  }
+  for (const [from, to] of moves) {
+    doPour(from, to);
+  }
 }
 
 // ---------- win ----------
@@ -460,6 +476,7 @@ undoBtn.addEventListener('click', undo);
 restartBtn.addEventListener('click', restart);
 hintBtn.addEventListener('click', hint);
 addBtn.addEventListener('click', addTube);
+autoSolveBtn.addEventListener('click', autoSolve);
 $('menu-btn').addEventListener('click', openMenu);
 menu.querySelector('[data-close]').addEventListener('click', () => menu.close());
 menu.addEventListener('click', (e) => {
@@ -490,6 +507,7 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'r') restart();
   else if (k === 'h') hint();
   else if (k === 't') addTube();
+  else if (k === 'a') autoSolve();
   else if (k === 'm') openMenu();
   else if (k === 'escape') setSelected(-1);
   else return;

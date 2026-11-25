@@ -284,6 +284,13 @@ svg {
   flex: 1 1 0;
   max-width: 130px;
   padding: 0.45em 0.6em;
+  white-space: nowrap;
+}
+
+#auto-solve-btn {
+  flex: 1.3 1 0;
+  max-width: 150px;
+  animation: fade-in 0.25s ease;
 }
 
 .toolbar .btn .badge {
@@ -291,8 +298,24 @@ svg {
   color: var(--muted);
 }
 
+@media (max-width: 480px) {
+  .toolbar:has(#auto-solve-btn:not([hidden])) .btn:not(#auto-solve-btn) {
+    flex: 0 0 42px;
+    padding: 0.45em;
+  }
+
+  .toolbar:has(#auto-solve-btn:not([hidden])) .btn:not(#auto-solve-btn) span {
+    display: none;
+  }
+
+  .toolbar:has(#auto-solve-btn:not([hidden])) #auto-solve-btn {
+    flex: 1 1 auto;
+    max-width: 160px;
+  }
+}
+
 @media (max-width: 380px) {
-  .toolbar .btn span {
+  .toolbar .btn:not(#auto-solve-btn) span {
     display: none;
   }
 }

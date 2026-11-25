@@ -58,6 +58,16 @@ export function isSolved(tubes) {
   return true;
 }
 
+/** True when any non-empty tube contains more than one color. */
+export function hasMixedTubes(tubes) {
+  return tubes.some((t) => t.length > 1 && t.some((u) => u !== t[0]));
+}
+
+/** True when the board is not yet solved and no mixed tubes remain. */
+export function canAutoSolve(tubes) {
+  return !isSolved(tubes) && !hasMixedTubes(tubes);
+}
+
 /** Stateful wrapper: current tubes, undo history, move count, extra-tube usage. */
 export class Game {
   constructor({ tubes, cap = 4, initial = null, history = [], moves = 0, extraUsed = false }) {
