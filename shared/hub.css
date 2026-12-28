@@ -105,3 +105,37 @@
   font-weight: 700;
   color: var(--accent);
 }
+
+.mini-bee {
+  position: relative;
+  width: 56px;
+  height: 52px;
+}
+
+.mini-bee i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 18px;
+  margin-left: -8px;
+  margin-top: -9px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: var(--bg-2);
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.mini-bee .h0 {
+  background: #f5c518;
+  color: #1f2430;
+}
+.mini-bee .h1 { transform: translate(-9px, -15px); }
+.mini-bee .h2 { transform: translate(9px, -15px); }
+.mini-bee .h3 { transform: translate(-18px, 0); }
+.mini-bee .h4 { transform: translate(18px, 0); }
+.mini-bee .h5 { transform: translate(-9px, 15px); }
+.mini-bee .h6 { transform: translate(9px, 15px); }
