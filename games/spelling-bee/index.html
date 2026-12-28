@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Spelling Bee</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9D%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../../shared/base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <a class="btn icon" href="../../" aria-label="All games" title="All games">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </a>
+        <div class="heading">
+          <h1 id="level-title">Spelling Bee</h1>
+          <p id="level-status" class="status" aria-live="polite"></p>
+        </div>
+        <button class="btn icon" id="menu-btn" type="button" aria-label="Menu" title="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </header>
+
+      <section class="progress-wrap" aria-label="Rank progress">
+        <div class="progress-meta">
+          <strong id="rank-label">Beginner</strong>
+          <span id="score-label">0 / 0 pts</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <main class="play-area">
+        <div id="word-input" class="word-input" aria-live="polite"></div>
+
+        <div id="hive" class="hive" role="group" aria-label="Letter hive"></div>
+
+        <div class="actions" role="group" aria-label="Word actions">
+          <button class="btn" id="delete-btn" type="button">Delete</button>
+          <button class="btn icon" id="shuffle-btn" type="button" aria-label="Shuffle outer letters" title="Shuffle (Space)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+          </button>
+          <button class="btn primary" id="enter-btn" type="button">Enter</button>
+        </div>
+      </main>
+
+      <section class="found-panel" aria-label="Found words">
+        <div class="found-head">
+          <span id="found-count">0 words found</span>
+          <button class="btn" id="ranks-btn" type="button">Ranks</button>
+        </div>
+        <ul id="found-list" class="found-list"></ul>
+      </section>
+    </div>
+
+    <dialog id="menu" class="sheet" aria-labelledby="menu-title">
+      <div class="sheet-head">
+        <h2 id="menu-title">Play</h2>
+        <button class="btn icon" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div id="menu-body" class="menu-body"></div>
+      <footer class="menu-foot">
+        <p>Progress is stored only in this browser. Nothing is sent anywhere.</p>
+        <button class="btn" type="button" id="erase-btn">Erase saved data</button>
+      </footer>
+    </dialog>
+
+    <dialog id="ranks-dlg" class="sheet" aria-labelledby="ranks-title">
+      <div class="sheet-head">
+        <h2 id="ranks-title">Ranks</h2>
+        <button class="btn icon" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <ul id="ranks-list" class="ranks-list"></ul>
+    </dialog>
+
+    <dialog id="win" class="sheet win" aria-labelledby="win-title">
+      <h2 id="win-title">Genius!</h2>
+      <p id="win-detail"></p>
+      <div class="win-actions">
+        <button class="btn" type="button" id="win-continue">Keep playing</button>
+        <button class="btn" type="button" id="win-menu">Menu</button>
+        <button class="btn primary" type="button" id="win-practice">New practice</button>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="fx" class="fx" popover="manual" aria-hidden="true"></div>
+  </body>
+</html>
