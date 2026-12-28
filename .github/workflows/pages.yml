@@ -38,7 +38,7 @@ jobs:
       - name: Assemble site (only the files that are served)
         run: |
           mkdir _site
-          cp -R index.html shared games .nojekyll _site/
+          cp -R index.html manifest.webmanifest sw.js icons shared games .nojekyll _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
